@@ -17,4 +17,4 @@ import-minimal.xml
 expected.json
 actual.json
 rows.json
-js/
+/js/
