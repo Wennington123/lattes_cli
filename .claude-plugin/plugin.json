@@ -1,0 +1,22 @@
+{
+  "name": "lattes-cli",
+  "description": "Atualiza o Currículo Lattes pela sessão real do Firefox, com edição local do XML, lote mínimo de importação e verificação na lista.",
+  "version": "1.2.0",
+  "author": {
+    "name": "Wennington Dias Aquino",
+    "url": "https://github.com/Wennington123"
+  },
+  "homepage": "https://github.com/Wennington123/lattes_cli",
+  "repository": "https://github.com/Wennington123/lattes_cli",
+  "license": "MIT",
+  "keywords": [
+    "lattes",
+    "cnpq",
+    "curriculo-lattes",
+    "academic-cv",
+    "firefox-cli",
+    "lattes-toolkit",
+    "agent-skills",
+    "claude-skills"
+  ]
+}

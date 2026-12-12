@@ -1,4 +1,20 @@
 node_modules/
+__pycache__/
+*.pyc
+.venv/
+.DS_Store
+
+# Dados pessoais e saídas de execução (nunca commitar)
 *.zip
 *.xml
+!.gitignore
+!tests/fixtures/*.xml
 .lattes-backup/
+catalog.json
+import-plan.json
+import-plan.md
+import-minimal.xml
+expected.json
+actual.json
+rows.json
+js/

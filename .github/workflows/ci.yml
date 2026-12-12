@@ -1,0 +1,33 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.9", "3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Instalar lxml
+        run: python -m pip install --upgrade pip lxml
+      - name: Testes
+        run: python -m unittest discover -s tests -v
+      - name: Validar a skill
+        run: python skills/lattes-cli/scripts/validate_skill.py skills/lattes-cli
+      - name: Preflight sem navegador
+        run: python skills/lattes-cli/scripts/preflight.py --offline
+      - name: JSON válido
+        run: |
+          python -m json.tool skills/lattes-cli/assets/dtd-baseline.json > /dev/null
+          python -m json.tool skills/lattes-cli/evals/cases.json > /dev/null
+          python -m json.tool .claude-plugin/plugin.json > /dev/null
+          python -m json.tool .claude-plugin/marketplace.json > /dev/null
