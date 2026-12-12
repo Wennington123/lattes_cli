@@ -9,6 +9,8 @@ __pycache__/
 *.xml
 !.gitignore
 !tests/fixtures/*.xml
+LMPLCurriculo.DTD
+*.dtd
 .lattes-backup/
 catalog.json
 import-plan.json

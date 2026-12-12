@@ -29,6 +29,8 @@ jobs:
         run: python -m unittest discover -s tests -v
       - name: Validar a skill
         run: python skills/lattes-cli/scripts/validate_skill.py skills/lattes-cli
+      - name: Validar formato Agent Skills
+        run: npx -y skills-ref validate skills/lattes-cli
       - name: Preflight sem navegador
         run: python skills/lattes-cli/scripts/preflight.py --offline
       - name: JSON válido

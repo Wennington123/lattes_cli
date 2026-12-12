@@ -175,6 +175,7 @@ Detalhes em [`SECURITY.md`](SECURITY.md).
 ```bash
 python3 -m unittest discover -s tests -v
 python3 skills/lattes-cli/scripts/validate_skill.py skills/lattes-cli
+npx -y skills-ref validate skills/lattes-cli
 python3 skills/lattes-cli/scripts/preflight.py --offline
 ```
 

@@ -181,7 +181,7 @@ def main() -> int:
         if not args.indices:
             parser.error("--indices é obrigatório para select")
         indices = [int(value) for value in re.findall(r"\d+", args.indices)]
-        files = do_select(indices, args.out, tab)
+        files = do_select(indices, args.out, tab) + do_submit(args.out, tab)
     elif args.command == "submit":
         files = do_submit(args.out, tab)
     elif args.command == "verify":
