@@ -78,6 +78,13 @@ def pdf_text(path: Path, pages: int) -> str:
     return run_text(["pdftotext", "-layout", "-l", str(pages), str(path), "-"])
 
 
+def tesseract_text(image: Path) -> str:
+    text = run_text(["tesseract", str(image), "stdout", "-l", "por"], timeout=120)
+    if len(lattes.clean_text(text)) < 20:
+        text = run_text(["tesseract", str(image), "stdout"], timeout=120)
+    return text
+
+
 def ocr_pdf(path: Path, pages: int) -> str:
     if not shutil.which("pdftoppm") or not shutil.which("tesseract"):
         return ""
@@ -99,16 +106,14 @@ def ocr_pdf(path: Path, pages: int) -> str:
             ]
         )
         for image in sorted(Path(folder).glob("page*.png")):
-            chunks.append(
-                run_text(["tesseract", str(image), "stdout", "-l", "por"], timeout=120)
-            )
+            chunks.append(tesseract_text(image))
     return "\n".join(chunks)
 
 
 def ocr_image(path: Path) -> str:
     if not shutil.which("tesseract"):
         return ""
-    return run_text(["tesseract", str(path), "stdout", "-l", "por"], timeout=120)
+    return tesseract_text(path)
 
 
 def guess_title_candidates(text: str) -> list[str]:
