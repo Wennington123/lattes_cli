@@ -1,5 +1,16 @@
 # Changelog
 
+## Não publicado
+
+### Documentação
+
+- README reescrito com capa centralizada, logo da Plataforma Lattes, badges,
+  sumário com âncoras, demonstração em SVG e dois diagramas Mermaid (fluxo e
+  delta do plano de importação).
+- Assets novos em `docs/assets/`: `lattes-logo.png`, `cnpq-logo.png` e
+  `demo.svg` (reprodução da saída real de `preflight.py`, `dedupe.py` e
+  `verify.py`).
+
 ## 1.2.2 — 2026-12-12
 
 ### Adicionado
