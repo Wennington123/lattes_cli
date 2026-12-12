@@ -83,7 +83,19 @@ def main() -> int:
         )
         return 1
 
-    path = extract(found, args.out)
+    last_error: Exception | None = None
+    path = None
+    for _ in range(5):
+        try:
+            path = extract(found, args.out)
+            break
+        except (zipfile.BadZipFile, EOFError, OSError) as exc:
+            last_error = exc
+            time.sleep(2)
+
+    if path is None:
+        print(f"ZIP inválido/incompleto: {found} ({last_error})", file=sys.stderr)
+        return 1
     report = {
         "zip": str(found),
         "xml": str(path),
