@@ -1,5 +1,25 @@
 # Changelog
 
+## 1.2.1 — 2026-12-12
+
+### Corrigido (achado em teste real)
+
+- `build_minimal_import` perdia capítulos: `LIVROS-E-CAPITULOS >
+  CAPITULOS-DE-LIVROS-PUBLICADOS` fica um nível abaixo do que o gerador
+  percorria. Agora o caminho inteiro é reconstruído.
+- `DADOS-GERAIS` mínimo não copiava `SEXO`, exigido pelo DTD 2004.
+- Sequência no arquivo mínimo recomeça em **1..N**; usar o máximo do export
+  (148…) cria lacuna e o servidor recusa/descarta.
+- Teste de regressão para contêiner aninhado.
+
+### Observado no teste real
+
+- O servidor pode recusar o arquivo mínimo mesmo com DTD OK; o fallback é subir
+  o XML completo e selecionar só os itens novos no passo 3.
+- Um lote de 4 capítulos criou 4 entradas na lista, mas 3 abriram formulário em
+  branco. Confira sempre abrindo o item; se persistir, exclua o registro vazio e
+  reimporte um a um.
+
 ## 1.2.0 — 2026-12-12
 
 ### Adicionado

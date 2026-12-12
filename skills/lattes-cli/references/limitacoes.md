@@ -72,6 +72,20 @@ aviso e duplicava; o comportamento atual é bloqueio.
 o ano mais recente; com ele, itens antigos nem aparecem. Escolha o **menor ano**
 quando a edição tocar itens antigos.
 
+### Arquivo mínimo recusado (teste real, dez/2026)
+
+O servidor recusou um `import-minimal.xml` com DTD OK e `SEXO`, com o erro
+genérico de DTD. O mesmo lote passou com o **XML completo** (export + itens
+novos) e seleção só dos novos no passo 3. Portanto: mínimo é a primeira
+tentativa, não a única; se o passo 1 recusar, use o `editado.xml`.
+
+### Registro criado sem detalhe (teste real, dez/2026)
+
+Em um lote de 4 capítulos, 4 entradas apareceram na lista, mas 3 abriram
+formulário em branco (`f_ctr=I`, sem livro/páginas/autores) e 1 abriu completo.
+Pode ser gravação parcial ou cache; abra cada item após importar. Se persistir,
+exclua o registro vazio e reimporte um a um.
+
 ### "Sucesso" não é conferência
 
 O passo 3 pode responder "A operação foi realizada com sucesso!" e o item não

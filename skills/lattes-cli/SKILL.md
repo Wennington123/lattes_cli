@@ -14,7 +14,7 @@ compatibility: >
   Requer Firefox com firefox-cli (extensão + native host) e sessão logada no
   Lattes; Node 18+; lxml ou xmllint; pdftotext e tesseract opcionais (OCR).
 metadata:
-  version: "1.2.0"
+  version: "1.2.1"
   last-verified: "2026-12-12"
 allowed-tools: Bash(python3:*) Bash(node:*) Bash(npx:*) Bash(firefox-cli:*) Bash(pdftotext:*) Bash(pdftoppm:*) Bash(tesseract:*)
 ---
@@ -119,6 +119,9 @@ que não sobe.
 Pronto quando: você leu `import-plan.md` e o usuário aprovou os títulos/anos.
 `modified`/`removed`/`duplicate` não podem ir para o lote.
 
+> Se o passo 1 recusar o `import-minimal.xml` (erro genérico de DTD) mesmo com o
+> DTD OK, use o `editado.xml` completo e selecione só os itens novos no passo 3.
+
 ### 6. Importar
 
 ```bash
@@ -135,6 +138,11 @@ ambígua, passe `--tab id:N`. **Não recarregue** no meio do upload.
 
 Pronto quando: a lista da seção mostra os itens (passo 7), não quando a tela diz
 "sucesso". Limites e armadilhas: `references/importacao.md`.
+
+> A listagem pode vir do cache. Refaça o GET com `cache: "no-store"` (ou F5)
+> antes de concluir que um item não entrou. Depois, abra cada item novo: se o
+> formulário vier em branco, o registro foi criado sem detalhe — exclua e
+> reimporte um a um.
 
 ### 7. Verificar
 

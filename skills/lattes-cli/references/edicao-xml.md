@@ -67,9 +67,14 @@ desconhecido, compare com o export original e preserve a posição relativa.
 
 ## Sequências
 
-- `SEQUENCIA-PRODUCAO` é **global** (todas as produções). Item novo recebe
-  número **maior que o máximo do arquivo**, nunca lacuna, nunca sem atributo. O
-  servidor descarta em silêncio item sem sequência ou em lacuna.
+- `SEQUENCIA-PRODUCAO` é **global** (todas as produções). No XML completo, item
+  novo recebe número **maior que o máximo do arquivo**, nunca lacuna, nunca sem
+  atributo. O servidor descarta em silêncio item sem sequência ou em lacuna.
+- **No arquivo mínimo** não existe o histórico 1..N: a sequência recomeça em
+  **1..N**. Copiar o número do export (ex.: 152) cria lacuna e o servidor recusa.
+- `SEXO` é obrigatório em `DADOS-GERAIS` no DTD 2004; o arquivo mínimo copia
+  `NOME-COMPLETO`, `NOME-EM-CITACOES-BIBLIOGRAFICAS`, `NACIONALIDADE`,
+  `PERMISSAO-DE-DIVULGACAO` e `SEXO`.
 - `SEQUENCIA-FORMACAO`, `SEQUENCIA-FUNCAO-ATIVIDADE`, `SEQUENCIA-PROJETO`: idem,
   por seção.
 - `scripts/edit_xml.py assign-new` numera só os itens novos, contíguos, acima do

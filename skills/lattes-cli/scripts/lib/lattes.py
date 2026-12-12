@@ -38,6 +38,7 @@ KEEP_DADOS_GERAIS_ATTRS = (
     "NOME-EM-CITACOES-BIBLIOGRAFICAS",
     "NACIONALIDADE",
     "PERMISSAO-DE-DIVULGACAO",
+    "SEXO",
 )
 
 # Itens que não têm SEQUENCIA-PRODUCAO nem filho DADOS-BASICOS-*.
@@ -302,41 +303,41 @@ def is_item(element: ET.Element) -> bool:
     return False
 
 
-def _make_item(element: ET.Element, container: ET.Element, section: ET.Element) -> dict[str, Any]:
+def _make_item(element: ET.Element, ancestors: list[ET.Element]) -> dict[str, Any]:
     title = title_of(element)
     year = year_of(element)
+    section = ancestors[0]
+    container = ancestors[-1]
     container_tag = container.tag
     return {
         "element": element,
         "tag": element.tag,
         "container": container_tag,
         "section": section.tag,
+        "path": [node.tag for node in ancestors],
         "title": title,
         "year": year,
         "seq": seq_of(element),
         "digest": digest(element),
         "signature": f"{container_tag}|{norm_title(title)}|{year or ''}" if title else None,
+        "ancestors": ancestors,
     }
 
 
 def extract_items(root: ET.Element) -> list[dict[str, Any]]:
-    """Itens na ordem do documento, com contêiner e seção."""
+    """Itens na ordem do documento, com caminho de contêineres."""
     items: list[dict[str, Any]] = []
 
-    def visit(node: ET.Element, container: ET.Element | None, section: ET.Element | None) -> None:
+    def visit(node: ET.Element, chain: list[ET.Element]) -> None:
         for child in node:
             if child.tag == DADOS_GERAIS:
                 continue
-            if is_item(child):
-                if container is not None and section is not None:
-                    items.append(_make_item(child, container, section))
+            if is_item(child) and chain:
+                items.append(_make_item(child, chain))
                 continue
-            if node.tag == ROOT_TAG:
-                visit(child, child, child)
-            else:
-                visit(child, child, section)
+            visit(child, chain + [child])
 
-    visit(root, None, None)
+    visit(root, [])
     return items
 
 
@@ -491,8 +492,9 @@ def build_minimal_import(
             if key in dados_gerais_src.attrib:
                 dados_gerais.set(key, dados_gerais_src.attrib[key])
 
-    new_ids = {id(item["element"]) for item in items}
-    next_seq = _max_sequence(original, edited) + 1
+    # No arquivo mínimo não existe o histórico 1..N do export: a sequência
+    # precisa ser contígua a partir de 1, senão o servidor descarta o item.
+    next_seq = 1
     seq_containers = _containers_using_sequence(original, edited)
     assigned = 0
     seq_by_id: dict[int, str] = {}
@@ -504,25 +506,27 @@ def build_minimal_import(
         if not section_items:
             continue
         minimal_section = ET.SubElement(minimal, section.tag, dict(section.attrib))
-        for container in section:
-            container_items = [
-                item
-                for item in section_items
-                if item["container"] == container.tag and id(item["element"]) in new_ids
-            ]
-            if not container_items:
-                continue
-            minimal_container = ET.SubElement(
-                minimal_section, container.tag, dict(container.attrib)
-            )
-            for item in container_items:
-                clone = copy.deepcopy(item["element"])
-                if container.tag in seq_containers or SEQUENCE_ATTR in clone.attrib:
-                    clone.set(SEQUENCE_ATTR, str(next_seq))
-                    seq_by_id[id(item["element"])] = str(next_seq)
-                    next_seq += 1
-                    assigned += 1
-                minimal_container.append(clone)
+        for item in section_items:
+            parent = minimal_section
+            # Reconstrói o caminho real (ex.: LIVROS-E-CAPITULOS >
+            # CAPITULOS-DE-LIVROS-PUBLICADOS), preservando atributos dos níveis.
+            for ancestor in item["ancestors"][1:]:
+                existing = next(
+                    (child for child in parent if child.tag == ancestor.tag), None
+                )
+                if existing is None:
+                    existing = ET.SubElement(
+                        parent, ancestor.tag, dict(ancestor.attrib)
+                    )
+                parent = existing
+
+            clone = copy.deepcopy(item["element"])
+            if item["container"] in seq_containers or SEQUENCE_ATTR in clone.attrib:
+                clone.set(SEQUENCE_ATTR, str(next_seq))
+                seq_by_id[id(item["element"])] = str(next_seq)
+                next_seq += 1
+                assigned += 1
+            parent.append(clone)
 
     minimal.set("DATA-ATUALIZACAO", dt.date.today().strftime("%d%m%Y"))
     minimal.set("HORA-ATUALIZACAO", dt.datetime.now().strftime("%H%M%S"))

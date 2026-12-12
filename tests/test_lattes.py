@@ -68,17 +68,48 @@ class LattesLibTest(unittest.TestCase):
         self.assertEqual(len(delta["new"]), 0)
         self.assertEqual(len(delta["duplicate"]), 1)
 
+    def test_minimal_keeps_nested_container(self) -> None:
+        def cv(titles):
+            root = lattes.ET.Element("CURRICULO-VITAE")
+            section = lattes.ET.SubElement(root, "PRODUCAO-BIBLIOGRAFICA")
+            wrapper = lattes.ET.SubElement(section, "LIVROS-E-CAPITULOS")
+            container = lattes.ET.SubElement(wrapper, "CAPITULOS-DE-LIVROS-PUBLICADOS")
+            for seq, title in titles:
+                item = lattes.ET.SubElement(
+                    container,
+                    "CAPITULO-DE-LIVRO-PUBLICADO",
+                    {lattes.SEQUENCE_ATTR: str(seq)},
+                )
+                lattes.ET.SubElement(
+                    item,
+                    "DADOS-BASICOS-DO-CAPITULO",
+                    {"TITULO-DO-CAPITULO-DO-LIVRO": title, "ANO": "2026"},
+                )
+            return root
+
+        original = cv([(1, "Existente")])
+        edited = cv([(1, "Existente"), (2, "Novo")])
+        delta = lattes.classify_delta(original, edited)
+        minimal, assigned, _ = lattes.build_minimal_import(original, edited, delta["new"])
+        self.assertEqual(assigned, 1)
+        path = minimal.find("PRODUCAO-BIBLIOGRAFICA/LIVROS-E-CAPITULOS/CAPITULOS-DE-LIVROS-PUBLICADOS")
+        self.assertIsNotNone(path)
+        self.assertEqual(
+            path.find("CAPITULO-DE-LIVRO-PUBLICADO").attrib[lattes.SEQUENCE_ATTR], "1"
+        )
+
     def test_minimal_import(self) -> None:
         delta = lattes.classify_delta(self.original, self.edited)
         minimal, assigned, seq_by_id = lattes.build_minimal_import(
             self.original, self.edited, delta["new"]
         )
         self.assertEqual(assigned, 2)
-        self.assertEqual(sorted(seq_by_id.values()), ["7", "8"])
+        self.assertEqual(sorted(seq_by_id.values()), ["1", "2"])
 
         dados = minimal.find(lattes.DADOS_GERAIS)
         self.assertIsNotNone(dados)
         self.assertEqual(dados.attrib.get("NOME-COMPLETO"), "Pessoa Teste")
+        self.assertEqual(dados.attrib.get("SEXO"), "M")
         self.assertNotIn("CPF", dados.attrib)
         self.assertNotIn("ORCID-ID", dados.attrib)
         self.assertIsNone(dados.find("ENDERECO"))

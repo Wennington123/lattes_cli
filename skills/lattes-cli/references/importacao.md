@@ -44,14 +44,20 @@ Importar o export inteiro depois de editar funciona, mas erra por três motivos:
 2. item existente fica vermelho e bloqueia a solicitação;
 3. sequência em lacuna é descartada em silêncio.
 
-O arquivo mínimo leva raiz + `DADOS-GERAIS` com apenas quatro atributos
+O arquivo mínimo leva raiz + `DADOS-GERAIS` com cinco atributos
 (`NOME-COMPLETO`, `NOME-EM-CITACOES-BIBLIOGRAFICAS`, `NACIONALIDADE`,
-`PERMISSAO-DE-DIVULGACAO`) + os itens novos nos contêineres originais. CPF, RG,
-nascimento, endereço, filiação e documentos ficam de fora.
+`PERMISSAO-DE-DIVULGACAO`, `SEXO`) + os itens novos nos contêineres originais.
+CPF, RG, nascimento, endereço, filiação e documentos ficam de fora. As
+sequências recomeçam em **1..N** (não use o número do export: vira lacuna).
 
 `plan_import.py` gera esse arquivo a partir do delta entre export e editado,
-numera os novos acima do máximo (contíguos) e grava `expected.json` com os
-títulos que devem aparecer na lista.
+numera os novos e grava `expected.json` com os títulos que devem aparecer na
+lista.
+
+> **Teste real (dez/2026):** o servidor recusou o mínimo mesmo com DTD OK e
+> `SEXO`, com o erro genérico de DTD. O mesmo lote passou com o **XML completo**
+> (export + itens novos) e a seleção só dos novos no passo 3. Se acontecer,
+> use o `editado.xml` como arquivo do passo 1 — o plano continua valendo.
 
 > A ideia do arquivo mínimo foi validada no `rlueder/lattes-editor` (PR #73). O
 > XSD exige `NACIONALIDADE` e `PERMISSAO-DE-DIVULGACAO`; sem eles o arquivo não
@@ -122,6 +128,13 @@ marcar índices e `32-submit.js` para confirmar.
 - **Flakiness real.** O mesmo item, no mesmo arquivo, pode não entrar numa
   tentativa e entrar na seguinte (reproduzido 3×; também relatado no
   `rlueder/lattes-editor` PR #73). Reenvie só o faltante.
+- **Lista em cache.** `pkg_*.lista` pode devolver a versão anterior mesmo depois
+  de importar. Recarregue com `cache: "no-store"` (ou F5) antes de concluir que
+  faltou.
+- **Registro sem detalhe.** Em um lote real de 4 capítulos, 3 apareceram na lista
+  mas abriram formulário em branco (`f_ctr=I`) e 1 abriu completo. Abra cada item
+  depois de importar; se o detalhe não estiver lá, exclua o registro vazio e
+  reimporte um a um.
 - **Sequência** ausente, em lacuna ou repetida = descarte silencioso. Acima do
   máximo = aceito. Cada importação confirmada consome números do servidor, que
   não são os do arquivo.

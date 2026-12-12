@@ -203,7 +203,7 @@ def main() -> int:
     warnings: list[str] = []
     missing_dados = [
         key
-        for key in ("NACIONALIDADE", "PERMISSAO-DE-DIVULGACAO")
+        for key in ("NACIONALIDADE", "PERMISSAO-DE-DIVULGACAO", "SEXO")
         if minimal.find(lattes.DADOS_GERAIS) is not None
         and key not in minimal.find(lattes.DADOS_GERAIS).attrib  # type: ignore[union-attr]
     ]
