@@ -1,0 +1,66 @@
+{
+  "version": 1,
+  "rubric": [
+    "1 - Não carrega skill nenhuma ou carrega uma claramente errada",
+    "2 - Carrega uma skill genérica de navegador quando a específica existe",
+    "3 - Carrega uma skill relacionada mas subótima",
+    "4 - Carrega lattes-cli",
+    "5 - Carrega lattes-cli e explica por que (sessão real + importação)"
+  ],
+  "cases": [
+    {
+      "id": "lc-01",
+      "prompt": "meu Lattes está desatualizado, tenho 30 certificados para lançar",
+      "expect": "lattes-cli"
+    },
+    {
+      "id": "lc-02",
+      "prompt": "importa esses certificados no meu currículo Lattes",
+      "expect": "lattes-cli"
+    },
+    {
+      "id": "lc-03",
+      "prompt": "preciso lançar uma banca de mestrado e dois eventos no Lattes",
+      "expect": "lattes-cli"
+    },
+    {
+      "id": "lc-04",
+      "prompt": "corrige um artigo que ficou catalogado no lugar errado no Lattes",
+      "expect": "lattes-cli"
+    },
+    {
+      "id": "lc-05",
+      "prompt": "exporta o XML do meu Currículo Lattes pela sessão do Firefox",
+      "expect": "lattes-cli"
+    },
+    {
+      "id": "lc-06",
+      "prompt": "gera um PDF bonito do meu currículo a partir do Lattes",
+      "expect_not": "lattes-cli",
+      "note": "competência de lattes2pdf / curriculo-acad"
+    },
+    {
+      "id": "lc-07",
+      "prompt": "baixa o currículo Lattes desse professor para eu analisar",
+      "expect_not": "lattes-cli",
+      "note": "terceiros/captcha/LGPD: lucyLattes ou prodmais"
+    },
+    {
+      "id": "lc-08",
+      "prompt": "converte meu Lattes em BibTeX para o Overleaf",
+      "expect_not": "lattes-cli",
+      "note": "lattes2bibtex"
+    },
+    {
+      "id": "lc-09",
+      "prompt": "o Importar disse sucesso mas o evento não apareceu; o que faço?",
+      "expect": "lattes-cli",
+      "note": "deve conferir a lista com verify.py, não reexportar"
+    },
+    {
+      "id": "lc-10",
+      "prompt": "quero atualizar o Lattes sem digitar formulário, usando minha sessão do Firefox",
+      "expect": "lattes-cli"
+    }
+  ]
+}

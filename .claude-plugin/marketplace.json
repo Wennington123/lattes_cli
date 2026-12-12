@@ -1,0 +1,21 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "lattes-cli",
+  "description": "Automação do Currículo Lattes com a sessão real do Firefox e edição local do XML.",
+  "owner": {
+    "name": "Wennington Dias Aquino",
+    "url": "https://github.com/Wennington123"
+  },
+  "plugins": [
+    {
+      "name": "lattes-cli",
+      "description": "Exporta, cataloga certificados, monta lote mínimo, importa e verifica o Currículo Lattes.",
+      "source": "./",
+      "category": "productivity",
+      "author": {
+        "name": "Wennington Dias Aquino",
+        "url": "https://github.com/Wennington123"
+      }
+    }
+  ]
+}

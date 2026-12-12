@@ -1,0 +1,13 @@
+{
+  "source": "Exportação oficial do CNPq verificada em nov/2026 contra o LMPLCurriculo.DTD (DTD 2004 usado pelo Importar)",
+  "attributes": [
+    "ORCID-ID",
+    "PCD",
+    "ELETRONICO",
+    "OUTRA-FORMA-DE-CONTATO",
+    "REDE-SOCIAL",
+    "STATUS-OASISBR",
+    "ID-OASIS"
+  ],
+  "note": "O DTD 2004 não declara estes atributos, mas o export do CNPq os emite e o importador aceita. Qualquer OUTRA violação de DTD recusa o arquivo inteiro no passo 1. Se o CNPq mudar o export, atualize este arquivo e a data em metadata.last-verified de SKILL.md."
+}
