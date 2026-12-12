@@ -18,8 +18,8 @@ que você está na aba logada e que `scripts/preflight.py` passou.
 | DTD recusa o arquivo | violação nova (ordem, `ENSINO`, `&`) | `dtd_validate.py`; comparar com o export; `check-order` |
 | "Sucesso" mas item não está na lista | descarte silencioso (participante/sequência) | conferir lista; corrigir o XML; reenviar |
 | Lista não mostra item recém-importado | cache da listagem | refazer o GET com `cache: no-store` / F5 |
-| Mínimo recusado no passo 1 | servidor exige o XML completo | subir `editado.xml` e selecionar só os novos |
-| Item na lista abre formulário em branco | gravação parcial do import | excluir o registro vazio e reimportar um a um |
+| Mínimo recusado no passo 1 | servidor exige o XML completo | subir `editado.xml`; se for capítulo, `references/capitulos.md` |
+| Item na lista abre formulário em branco | import gravou só o cabeçalho | excluir (`f_ctr=E`) e cadastrar pelo form (`capitulos.md`) |
 | Exportar mostra versão antiga | export entrega a versão publicada | conferir na LISTA, não no export |
 | ORA-12899 no formulário | campo Oracle curto | reduzir `f_vinc`/`f_outras_inf`; bissecção |
 | "Campo Instituição obrigatório" com valor na tela | campo `disabled` | `e.disabled = false` antes de setar `.value` |

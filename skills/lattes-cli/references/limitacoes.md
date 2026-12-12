@@ -83,8 +83,19 @@ tentativa, não a única; se o passo 1 recusar, use o `editado.xml`.
 
 Em um lote de 4 capítulos, 4 entradas apareceram na lista, mas 3 abriram
 formulário em branco (`f_ctr=I`, sem livro/páginas/autores) e 1 abriu completo.
-Pode ser gravação parcial ou cache; abra cada item após importar. Se persistir,
-exclua o registro vazio e reimporte um a um.
+O importador aceitou o lote, mas gravou só o cabeçalho dos capítulos da série
+“Caminhos para a Diversidade”; arquivos com um único capítulo novo foram
+recusados com o erro genérico de DTD.
+
+Solução que funcionou: **excluir os registros vazios** (`f_ctr=E`) e cadastrar
+os 3 pelo formulário do capítulo, preenchendo os campos e setando o
+`autorGrid` com os códigos de `window.autorDP`. Passo a passo e script:
+`references/capitulos.md`. Depois disso, os 4 ficaram com `f_ctr=U`, livro,
+ISBN, páginas e autores corretos.
+
+Detalhes que o formulário revelou: `f_serie` só aceita número (“Caminhos para a
+Diversidade” dá “Série inválida”); ISBN é validado pelo dígito; o dono do CV
+precisa estar na lista de autores (`checkIncluiUsuarioComoAutor`).
 
 ### "Sucesso" não é conferência
 

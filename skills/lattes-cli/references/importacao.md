@@ -131,10 +131,11 @@ marcar índices e `32-submit.js` para confirmar.
 - **Lista em cache.** `pkg_*.lista` pode devolver a versão anterior mesmo depois
   de importar. Recarregue com `cache: "no-store"` (ou F5) antes de concluir que
   faltou.
-- **Registro sem detalhe.** Em um lote real de 4 capítulos, 3 apareceram na lista
-  mas abriram formulário em branco (`f_ctr=I`) e 1 abriu completo. Abra cada item
-  depois de importar; se o detalhe não estiver lá, exclua o registro vazio e
-  reimporte um a um.
+- **Registro sem detalhe.** Em um lote real de 4 capítulos, 4 entradas apareceram
+  na lista, mas 3 abriram formulário em branco (`f_ctr=I`) e 1 abriu completo.
+  O importador aceita o lote e cria só o cabeçalho dos capítulos da série. Abra
+  cada item depois de importar; se o detalhe não estiver lá, exclua o registro
+  vazio e cadastre pelo formulário (`references/capitulos.md`).
 - **Sequência** ausente, em lacuna ou repetida = descarte silencioso. Acima do
   máximo = aceito. Cada importação confirmada consome números do servidor, que
   não são os do arquivo.

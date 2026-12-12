@@ -14,7 +14,7 @@ compatibility: >
   Requer Firefox com firefox-cli (extensão + native host) e sessão logada no
   Lattes; Node 18+; lxml ou xmllint; pdftotext e tesseract opcionais (OCR).
 metadata:
-  version: "1.2.1"
+  version: "1.2.2"
   last-verified: "2026-12-12"
 allowed-tools: Bash(python3:*) Bash(node:*) Bash(npx:*) Bash(firefox-cli:*) Bash(pdftotext:*) Bash(pdftoppm:*) Bash(tesseract:*)
 ---
@@ -162,6 +162,11 @@ O que a importação não cobre — formação complementar, monitoria, projeto,
 estágio, idioma, vínculo, item vermelho — vai por formulário web. Passo a passo,
 lookups e erros: `references/formularios.md`.
 
+**Capítulo de livro que veio sem detalhe** (aparece na lista, mas o formulário
+abre vazio / `f_ctr=I`): o importador pode criar só o cabeçalho. Exclua o
+registro vazio e cadastre pelo formulário, incluindo os autores via `autorGrid`;
+o passo a passo e o script estão em `references/capitulos.md`.
+
 ## Decisão rápida
 
 | Pedido | Caminho |
@@ -196,6 +201,7 @@ lookups e erros: `references/formularios.md`.
 | upload não acha o arquivo | iframe errado; confira `src` com `pkg_importa` |
 | erro de DTD sem detalhe | `dtd_validate.py` + bissecção do lote |
 | ORA-12899 no formulário | campo Oracle curto; reduza o texto e reenvie |
+| item na lista abre vazio (`f_ctr=I`) | exclua e cadastre pelo form; `references/capitulos.md` |
 
 Tabela completa: `references/recuperacao.md`.
 
@@ -206,6 +212,7 @@ Tabela completa: `references/recuperacao.md`.
 | `references/importacao.md` | exportar/importar: passos, formulários, armadilhas |
 | `references/edicao-xml.md` | toolkit, DTD, sequências, onde cada item vai |
 | `references/formularios.md` | formação, vínculo, evento bloqueado, lookups |
+| `references/capitulos.md` | capítulo sem detalhe: form, autores (`autorDP`), exclusão |
 | `references/limitacoes.md` | evidências e reproduções de cada limite |
 | `references/recuperacao.md` | sintoma → causa → comando |
 | `references/autoria.md` | checklist de campos por tipo de item novo |

@@ -1,5 +1,23 @@
 # Changelog
 
+## 1.2.2 — 2026-12-12
+
+### Adicionado
+
+- `references/capitulos.md`: fallback para capítulo de livro que o Importar criou
+  só com cabeçalho. Cobre exclusão do registro vazio (`f_ctr=E`), campos do
+  formulário, `f_serie` numérico, ISBN, autores via `autorGrid`/`autorDP` e
+  verificação por `f_ctr=U`.
+- README e mapa de referências apontam para o fallback.
+
+### Observado no teste real
+
+- O importador aceitou um lote de 4 capítulos, mas gravou detalhe de apenas 1;
+  os outros 3 ficaram na lista com formulário em branco.
+- Arquivos com um único capítulo novo foram recusados com o erro genérico de DTD.
+- A solução foi excluir os 3 vazios e cadastrar pelo formulário, com os códigos
+  de autor lidos de `window.autorDP`. Os 4 ficaram completos.
+
 ## 1.2.1 — 2026-12-12
 
 ### Corrigido (achado em teste real)

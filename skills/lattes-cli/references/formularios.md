@@ -6,6 +6,10 @@ entram por formulário. Todos são modal-iframe: valem as mesmas técnicas de
 `importacao.md` — eval atravessando `document.querySelectorAll("iframe")`,
 neutralizar `alert`/`confirm`, habilitar campos `disabled`.
 
+**Capítulo de livro** tem um formulário próprio e um caso especial (autores via
+`autorGrid`/`autorDP`, `f_serie` numérico, exclusão de registro vazio). Use
+[`capitulos.md`](capitulos.md) quando o Importar criar o capítulo sem detalhe.
+
 ## Regra de ouro
 
 Não automatize o que cria registro permanente sem revisão:

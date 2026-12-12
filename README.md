@@ -120,6 +120,11 @@ flowchart LR
 | orientações, bancas, eventos | vínculos profissionais |
 | produção artística/cultural | item já existente (vermelho) |
 
+> Em teste real (dez/2026), o importador criou capítulos da série “Caminhos para
+> a Diversidade” só com o cabeçalho (título/ano), sem livro/páginas/autores. A
+> skill documenta o fallback pelo formulário — inclusive autores via `autorDP` —
+> em [`capitulos.md`](skills/lattes-cli/references/capitulos.md).
+
 ## Scripts
 
 | Script | Função |
@@ -157,6 +162,8 @@ Detalhes em [`SECURITY.md`](SECURITY.md).
   [`references/limitacoes.md`](skills/lattes-cli/references/limitacoes.md)
 - Ferramentas vizinhas (PDF, BibTeX, ORCID):
   [`references/comunidade.md`](skills/lattes-cli/references/comunidade.md)
+- Capítulo importado sem detalhe / autores:
+  [`references/capitulos.md`](skills/lattes-cli/references/capitulos.md)
 
 ## Relacionados
 
