@@ -182,6 +182,23 @@ python3 skills/lattes-cli/scripts/preflight.py --offline
 Testes usam fixtures higienizados em `tests/fixtures/` (sem dados pessoais). O
 CI roda unittest + validação da skill em Python 3.9/3.11/3.12.
 
+## Contribuindo
+
+- Mudou o comportamento da plataforma? Atualize `references/limitacoes.md` com
+  data, reprodução e recuperação, e `metadata.last-verified` no `SKILL.md`.
+- Rode os testes, o `validate_skill.py` e o `skills-ref validate` antes de abrir
+  PR.
+- Nunca inclua XML real, prints com dados pessoais, `CV_*.zip` ou
+  `.lattes-backup/` no repositório.
+
+## English
+
+`lattes-cli` is an Agent Skill that updates the Brazilian CNPq **Lattes CV**
+from the user's real Firefox session. It exports the XML, OCRs local
+certificates, deduplicates titles, builds a minimal import batch, validates
+against the legacy DTD, drives the import UI, and verifies the result in the
+section list. It does not log in, bypass CAPTCHA, or scrape third-party CVs.
+
 ## Licença
 
 MIT. Projeto independente, sem vínculo com o CNPq.
