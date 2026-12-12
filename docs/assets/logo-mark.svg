@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-label="lattes-cli">
+  <title>lattes-cli — marca</title>
+  <defs>
+    <linearGradient id="mark" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#123B66"/>
+      <stop offset="0.55" stop-color="#1D6FB8"/>
+      <stop offset="1" stop-color="#2F81F7"/>
+    </linearGradient>
+    <linearGradient id="gloss" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.18"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <rect x="16" y="16" width="480" height="480" rx="120" fill="url(#mark)"/>
+  <path d="M16 136a120 120 0 0 1 120-120h240a120 120 0 0 1 120 120v54H16Z" fill="url(#gloss)"/>
+
+  <polyline points="150,196 252,256 150,316" fill="none" stroke="#FFFFFF" stroke-width="44"
+            stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="292" y="300" width="104" height="44" rx="22" fill="#FFC857"/>
+
+  <rect x="146" y="372" width="204" height="26" rx="13" fill="#FFFFFF" opacity="0.42"/>
+  <rect x="146" y="412" width="128" height="26" rx="13" fill="#FFFFFF" opacity="0.26"/>
+</svg>

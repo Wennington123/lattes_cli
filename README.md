@@ -1,6 +1,6 @@
 <div align="center">
 
-<a href="https://lattes.cnpq.br/"><img src="docs/assets/lattes-logo.png" alt="Plataforma Lattes" width="210"></a>
+<img src="docs/assets/logo-mark.png" alt="lattes-cli" width="112">
 
 # lattes-cli
 
@@ -271,8 +271,7 @@ MIT — veja [`LICENSE`](LICENSE).
 
 <div align="center">
 <br>
-<img src="docs/assets/cnpq-logo.png" alt="CNPq" width="150">
-<br><br>
-<sub>Projeto independente, sem vínculo com o CNPq. “Plataforma Lattes” e a marca
-CNPq pertencem ao Conselho Nacional de Desenvolvimento Científico e Tecnológico.</sub>
+<sub>Projeto independente, sem vínculo com o CNPq. “Plataforma Lattes” é marca do
+Conselho Nacional de Desenvolvimento Científico e Tecnológico; esta skill não usa
+os logotipos oficiais.</sub>
 </div>
