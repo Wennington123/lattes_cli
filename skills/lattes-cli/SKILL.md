@@ -190,6 +190,10 @@ o passo a passo e o script estão em `references/capitulos.md`.
   em silêncio.
 - Sequência em lacuna ou ausente = descarte silencioso; use acima do máximo.
 - Instituições comuns (Alura, DIO, Mimo, Canva) não existem no registro do CNPq.
+- Nome de curso vem do **catálogo** (`f_cod_curso`/`f_cod_curso2`); editar o
+  texto não muda nada. Renomear exige criar curso novo e repontar o item.
+- **Áreas de atuação** estão quebradas na plataforma (`gridArea` indefinido,
+  `ORA-02291`); só por chamado no suporte.
 
 ## Recuperação rápida
 
@@ -202,6 +206,11 @@ o passo a passo e o script estão em `references/capitulos.md`.
 | erro de DTD sem detalhe | `dtd_validate.py` + bissecção do lote |
 | ORA-12899 no formulário | campo Oracle curto; reduza o texto e reenvie |
 | item na lista abre vazio (`f_ctr=I`) | exclua e cadastre pelo form; `references/capitulos.md` |
+| POST responde `404 Not Found` | campo que o procedure não declara (`f_jcr`, `f_inst_dout*`) ou falta `f_cod`; ver `gravacao-web.md` |
+| acento virou `Ã§` após salvar | corpo em UTF-8; reenvie em ISO-8859-1 (`gravacao-web.md`) |
+| item sumiu da lista após salvar | etapa 1 do wizard gravada sozinha; reabra pelo `f_seq` e conclua a etapa 2 |
+| nome de curso não muda | catálogo (`f_cod_curso2`); crie curso novo e repontue |
+| `gridArea is undefined` em Áreas | bug da plataforma; chamado no suporte |
 
 Tabela completa: `references/recuperacao.md`.
 
@@ -212,6 +221,7 @@ Tabela completa: `references/recuperacao.md`.
 | `references/importacao.md` | exportar/importar: passos, formulários, armadilhas |
 | `references/edicao-xml.md` | toolkit, DTD, sequências, onde cada item vai |
 | `references/formularios.md` | formação, vínculo, evento bloqueado, lookups |
+| `references/gravacao-web.md` | POST direto: charset, wizard, catálogo de curso, exclusão, publicação |
 | `references/capitulos.md` | capítulo sem detalhe: form, autores (`autorDP`), exclusão |
 | `references/limitacoes.md` | evidências e reproduções de cada limite |
 | `references/recuperacao.md` | sintoma → causa → comando |

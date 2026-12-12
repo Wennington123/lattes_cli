@@ -22,6 +22,11 @@ se a plataforma mudou, atualize esta data e `metadata.last-verified` do
 | 10 | Dialog de iframe | eval trava | neutralizar antes |
 | 11 | Eval 100 KB | upload grande não cabe | gzip+base64 em chunks |
 | 12 | Instituição fora do registro | não dá para preencher | cadastro manual |
+| 13 | Export XML = só Produções | formação/atuação/dados pessoais ausentes | não usar como backup total |
+| 14 | Inovação, Educação e Popularização, Citações fora do DTD | não sobem por importação | formulário e "Sim" na origem |
+| 15 | Sem "Enviar ao CNPq" | alteração fica em rascunho | enviar no fim do fluxo |
+| 16 | Nome de curso preso ao catálogo | editar `f_curso` não muda nada | criar curso novo e repontuar |
+| 17 | Áreas de atuação quebradas | "Incluir nova" lança erro de JS | chamado no suporte |
 
 ## 1. Importar XML
 
@@ -192,7 +197,28 @@ há log acessível. Metodologia que funciona: validar com lxml contra o DTD
   fina (ordem de contêineres, atributos de DTD) ainda é manual no XML cru,
   seguida de validação e re-parse.
 
-## 5. Corroboração externa
+## 5. Gravação por formulário (POST direto)
+
+Reprodução de dez/2026, corrigindo páginas, 4 nomes de curso e 25 duplicatas:
+
+- `f_jcr` (artigo) e `f_inst_dout*` (formação) derrubam o POST com
+  `404 Not Found`; remova-os da serialização.
+- Corpo em UTF-8 grava `EducaÃ§Ã£o` sem dar erro; o servidor lê ISO-8859-1.
+  Percent-encode byte a byte e releia o campo para conferir.
+- Gravar a etapa 1 de `PKG_FORMACAO_COMPL.FORM2` com `f_ctr=U` remove
+  privacidade/anos e o item **some da lista** (`ORA-01407`). Reabrir pelo
+  `f_seq` e refazer as duas etapas restaura.
+- Renomear curso: `f_curso` é ignorado; vale o código `D…`/`V…`. Crie o curso
+  em `prc_curso_outro` (nome ≤ 75 caracteres, área obrigatória via
+  `prc_area_curso`) e aponte `f_cod_curso2` para o código novo.
+- Áreas de atuação: o seletor usa `gridArea` (inexistente; a tela usa
+  `areaGrid`) e lança `can't access property "novoCorpo", grid is undefined`.
+  POST manual no formato `1|Educação|r<cod>|1` retorna `ORA-02291` (FK) ou
+  `ORA-06502` (nome longo). Sem contorno pela API.
+
+Receita completa: [`gravacao-web.md`](gravacao-web.md).
+
+## 6. Corroboração externa
 
 | Fonte | O que confirma |
 | --- | --- |

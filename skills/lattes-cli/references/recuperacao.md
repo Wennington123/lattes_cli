@@ -22,6 +22,11 @@ que você está na aba logada e que `scripts/preflight.py` passou.
 | Item na lista abre formulário em branco | import gravou só o cabeçalho | excluir (`f_ctr=E`) e cadastrar pelo form (`capitulos.md`) |
 | Exportar mostra versão antiga | export entrega a versão publicada | conferir na LISTA, não no export |
 | ORA-12899 no formulário | campo Oracle curto | reduzir `f_vinc`/`f_outras_inf`; bissecção |
+| POST responde `404 Not Found` | campo que o procedure não declara (`f_jcr`, `f_inst_dout*`) ou falta `f_cod` | remover o campo / incluir `f_cod`; ver `gravacao-web.md` |
+| Acento virou `Ã§` ao reler | corpo JSON/`URLSearchParams` em UTF-8 | reenviar com corpo percent-encoded em ISO-8859-1 |
+| Item sumiu da lista após salvar | etapa 1 do wizard (`FORM2`) gravada sem privacidade/anos | reabrir pelo `f_seq`, refazer as duas etapas (`ORA-01407` no log) |
+| Nome de curso não muda | `f_curso` é ignorado: vale o código do catálogo | criar curso novo (`prc_curso_outro`) e repontuar `f_cod_curso2` |
+| `gridArea is undefined` em Áreas de atuação | bug da plataforma (a tela usa `areaGrid`) | não automatizar; chamado em `suporte@cnpq.br` |
 | "Campo Instituição obrigatório" com valor na tela | campo `disabled` | `e.disabled = false` antes de setar `.value` |
 | `F_TPO` vazio | select populado no `onclick` de `F_FORMA` | `.click()` no radio; forçar `selectedIndex`; conferir `value` |
 | Instituição não achada | fora do registro do CNPq | cadastro manual (`gn_inst_outra`); buscar razão social |

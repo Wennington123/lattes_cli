@@ -4,6 +4,14 @@
 
 ### Documentação
 
+- `references/gravacao-web.md`: gravação por POST direto — campos que derrubam
+  o request (`f_jcr`, `f_inst_dout*`), corpo em ISO-8859-1 (acento corrompido
+  sem erro), wizard `FORM2` (item some com `ORA-01407`), catálogo de curso
+  (renomear exige curso novo + `f_cod_curso2`), grid de citações, áreas de
+  atuação quebradas (`gridArea`/`ORA-02291`) e fluxo de publicação (24h).
+- SKILL.md, `formularios.md`, `recuperacao.md` e `limitacoes.md` apontam para
+  o novo arquivo e registram os limites 16 (nome de curso) e 17 (áreas).
+
 - README reescrito com capa centralizada, marca própria, badges, sumário com
   âncoras, demonstração em SVG e dois diagramas Mermaid (fluxo e delta do plano
   de importação).

@@ -66,6 +66,11 @@ nível) → Confirmar gera o código.
 Só depois volte ao form e submeta com `f_cod_curso` (sem código: "Campo Curso
 obrigatório não informado").
 
+**Renomear curso é outro fluxo**: `f_curso` é ignorado quando há código. Crie
+outro curso em `prc_curso_outro` com o nome certo (≤ 75 caracteres) e aponte o
+item para o código novo. Detalhes e a armadilha da etapa 1 do wizard em
+[`gravacao-web.md`](gravacao-web.md).
+
 **Pronto quando**: curso aparece na lista `pkg_formacao_compl.lista` com anos e
 carga corretos.
 
